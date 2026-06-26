@@ -1,0 +1,22 @@
+language: node_js
+
+node_js:
+  - "18"
+
+env:
+  - NODE_ENV=development
+  - DATABASE_URL=postgresql://dropship:dropship_password@localhost:5432/dropship_platform
+  - JWT_SECRET=replit_development_secret_key
+  - REDIS_URL=redis://localhost:6379
+
+services:
+  - postgresql
+  - redis
+
+install:
+  - npm install
+  - cd backend && npm install && cd ..
+  - cd frontend && npm install && cd ..
+
+script:
+  - npm run dev
